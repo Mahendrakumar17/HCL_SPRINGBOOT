@@ -84,7 +84,15 @@ public class ProductController {
         return "product deleted";
 
     }
-
+    //fetch products from FakeStore API
+    @GetMapping(value = "/fakestore", produces = "application/json")
+    public String getFakeStoreProducts() {
+        return org.springframework.web.client.RestClient.create()
+                .get()
+                .uri("https://fakestoreapi.com/products")
+                .retrieve()
+                .body(String.class);
+    }
     //search by name
     @GetMapping("/search")
     public  List<Product> searchProductByName(String name){
